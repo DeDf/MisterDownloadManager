@@ -211,7 +211,7 @@ button {
   color: inherit; cursor: pointer; font: inherit;
 }
 .go { padding: 0 12px 0 8px; border-radius: 8px 0 0 8px; cursor: grab; }
-.more { padding: 0 9px; border-left: 1px solid rgba(23, 50, 77, .18); border-radius: 0 8px 8px 0; }
+.more { padding: 0 4px; border-left: 1px solid rgba(23, 50, 77, .18); border-radius: 0 8px 8px 0; }
 .go:hover, .more:hover { background: linear-gradient(rgba(214, 232, 255, .9), rgba(182, 212, 250, .9)); }
 .go:active, .more:active { background: rgba(160, 196, 242, .9); }
 button:focus-visible { outline: 2px solid #2a78d6; outline-offset: -2px; }
@@ -393,7 +393,8 @@ button:focus-visible { outline: 2px solid #2a78d6; outline-offset: -2px; }
     if (!video) return;
     const { r, w, roomX, roomY } = rects();
     // A narrow video gets the icon only.
-    pill.classList.toggle("compact", r.width < 360);
+    //pill.classList.toggle("compact", r.width < 360);  // 宽度小于360则不显示文字
+    pill.classList.toggle("compact", true);             // 不显示文字
     const at = dragging ? dragging.at : spot(r, w, pill.offsetHeight || 32, roomX, roomY);
     const left = r.left + INSET + at.x * roomX;
     // In the part of the video on screen: one scrolled half out keeps its button in view.
